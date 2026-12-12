@@ -5,7 +5,11 @@ export LC_ALL=C
 pkcon --version
 version=$(dpkg-query -W -f='${Version}' packagekit)
 architecture=$(dpkg --print-architecture)
-output=$(timeout 30s /usr/libexec/packagekit-direct --backend apt search-name packagekit)
+output=$(timeout 30s /usr/libexec/packagekit-direct --backend apt search-name packagekit) || {
+  result=$?
+  printf '%s\n' "$output"
+  exit "$result"
+}
 printf '%s\n' "$output"
 grep -Fx 'Exit code: success' <<< "$output"
 awk -F '\t' -v package_id="packagekit;$version;$architecture;" '
