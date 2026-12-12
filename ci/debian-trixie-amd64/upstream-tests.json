@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "suites": [
+    {
+      "name": "PackageKit GLib and APT backend",
+      "command": ["bash", "/recipe/ci/debian-trixie-amd64/check-meson-tests.sh"],
+      "timeoutSeconds": 120
+    }
+  ]
+}
